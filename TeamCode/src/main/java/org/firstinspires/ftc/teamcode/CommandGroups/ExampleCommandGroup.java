@@ -24,7 +24,7 @@ public class ExampleCommandGroup extends SequentialCommandGroup {
 
 }
 
-// Example: Lily's 2023 FRC super cube auto - unfortunately took about 0.5to1s too long to use
+// Example #1: Lily's 2023 FRC super cube auto
 /*          // enable arm, and lift to stow position
             new InstantCommand(() -> RobotContainer.arm.SetEnableArm(true)),
 
@@ -73,5 +73,21 @@ public class ExampleCommandGroup extends SequentialCommandGroup {
 
             // balance
             new AutoBalance()
+
+// Example #2: Matthew's 2024 shoot donut sequence.
+This sequence contains parallel and parallelrace subgroups within an overall series command
+
+      addCommands(
+      new ParallelRaceGroup(
+        new AimToSpeaker(),
+        new SpinupSpeaker()
+      ),
+      new ParallelCommandGroup(
+        new WaitForEffectorAngle(),
+        new WaitForShooterSpinup()
+      ),
+
+      new ShootSpeaker()
+    );
 
  */

@@ -4,18 +4,24 @@ package org.firstinspires.ftc.teamcode.Subsystems;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.arcrobotics.ftclib.hardware.motors.MotorEx;
 import com.arcrobotics.ftclib.kinematics.wpilibkinematics.MecanumDriveWheelSpeeds;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+
 import org.firstinspires.ftc.teamcode.RobotContainer;
 
 /** DriveTrain Subsystem */
 public class DriveTrain extends SubsystemBase {
 
-    final double DEGTORAD = 3.1415926/180.0;
-
     // constants for Tetrix DC Motor
-    final double MAXRPM = 100.0;
-    final double MAXRPS = MAXRPM/60.0;
-    final double TICKS_PER_ROTATION = 24.0;
-    final double MAX_SPEED_TICKS_PER_SEC = MAXRPS * TICKS_PER_ROTATION;  // = 40
+    //final double MAXRPM = 100.0;
+    //final double MAXRPS = MAXRPM/60.0;
+    //final double MAX_SPEED_TICKS_PER_SEC = MAXRPS * TICKS_PER_ROTATION;
+
+    // motor speed ticks per revolution to m/s travel speed
+    final double TICKS_PER_ROTATION = 24.0;        // encoder pulses per motor revolution
+    final double WHEEL_DIA = 0.1;                   // wheel diameter in m
+    final double GEAR_RATIO = 60.0;                 // drive gear ratio
+    final double TICKSPS_TO_MPS = WHEEL_DIA * Math.PI / TICKS_PER_ROTATION / GEAR_RATIO;
 
 
     // create Mecanum drive and its motors
@@ -23,6 +29,7 @@ public class DriveTrain extends SubsystemBase {
     private MotorEx leftBackDrive = null;
     private MotorEx rightFrontDrive = null;
     private MotorEx rightBackDrive = null;
+
 
     /** Place code here to initialize subsystem */
     public DriveTrain() {
@@ -33,12 +40,6 @@ public class DriveTrain extends SubsystemBase {
         leftBackDrive  = new MotorEx(RobotContainer.ActiveOpMode.hardwareMap,"left_back_drive");
         rightFrontDrive = new MotorEx(RobotContainer.ActiveOpMode.hardwareMap,"right_front_drive");
         rightBackDrive = new MotorEx(RobotContainer.ActiveOpMode.hardwareMap,"right_back_drive");
-
-        // for competition
-        //leftFrontDrive.setInverted(false);
-        //leftBackDrive.setInverted(false);
-        //rightFrontDrive.setInverted(true);
-        //rightBackDrive.setInverted(true);
 
         // for tiny
         leftFrontDrive.setInverted(true);
@@ -91,7 +92,7 @@ public class DriveTrain extends SubsystemBase {
 
         // get angle of vector rotation angle
         // i.e. neg of gyro angle - in rad
-        double rotAngRad = DEGTORAD*RobotContainer.gyro.getAngle();
+        double rotAngRad = Math.toRadians(RobotContainer.gyro.getYawAngle());
 
         // rotate speed vector by negative of gyro angle
         double x = Vx*Math.cos(rotAngRad) - Vy*Math.sin(rotAngRad);
@@ -134,21 +135,16 @@ public class DriveTrain extends SubsystemBase {
         rightBackDrive.set(rightBackPower);
     }
 
-    /** returns current speeds of mecanum drive wheels */
-    // returns in units used by odeometry to determine travel in inches
+    /** returns current speeds of mecanum drive wheels in m/s */
     public MecanumDriveWheelSpeeds GetWheelSpeeds()
     {
-        // reverse front and back wheels - not sure why this is necessary, but needed for correct odometry coordinates
+        // motor speeds are in encoder ticks/s - convert to m/s
         MecanumDriveWheelSpeeds speeds = new MecanumDriveWheelSpeeds();
-        speeds.rearLeftMetersPerSecond = 0.04*0.152761*leftBackDrive.getCorrectedVelocity();
-        speeds.frontLeftMetersPerSecond = 0.04*0.152761*leftFrontDrive.getCorrectedVelocity();
-        speeds.rearRightMetersPerSecond = 0.04*0.152761*rightBackDrive.getCorrectedVelocity();
-        speeds.frontRightMetersPerSecond = 0.04*0.152761*rightFrontDrive.getCorrectedVelocity();
+        speeds.rearLeftMetersPerSecond = 0.7*TICKSPS_TO_MPS*leftBackDrive.getCorrectedVelocity();
+        speeds.frontLeftMetersPerSecond = 0.7*TICKSPS_TO_MPS*leftFrontDrive.getCorrectedVelocity();
+        speeds.rearRightMetersPerSecond = 0.7*TICKSPS_TO_MPS*rightBackDrive.getCorrectedVelocity();
+        speeds.frontRightMetersPerSecond = 0.7*TICKSPS_TO_MPS*rightFrontDrive.getCorrectedVelocity();
 
-        //speeds.frontLeftMetersPerSecond = 0.152761*leftFrontDrive.getCorrectedVelocity();
-        //speeds.rearLeftMetersPerSecond = 0.152761*leftBackDrive.getCorrectedVelocity();
-        //speeds.frontRightMetersPerSecond = 0.152761*rightFrontDrive.getCorrectedVelocity();
-        //speeds.rearRightMetersPerSecond = 0.152761*rightBackDrive.getCorrectedVelocity();
         return speeds;
     }
 

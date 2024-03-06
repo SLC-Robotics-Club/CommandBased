@@ -13,12 +13,12 @@ public class Gyro extends SubsystemBase {
     private IMU gyro;
 
     // gyro offset
-    private double AngleOffset;
+    private double YawAngleOffset;
 
     /** Place code here to initialize subsystem */
     public Gyro() {
         // create gyro and initialize it
-        AngleOffset = 0.0;
+        YawAngleOffset = 0.0;
         gyro = RobotContainer.ActiveOpMode.hardwareMap.get(IMU.class, "imu");
         gyro.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP, RevHubOrientationOnRobot.UsbFacingDirection.FORWARD)));
         gyro.resetYaw();
@@ -28,26 +28,25 @@ public class Gyro extends SubsystemBase {
      * Place any code here you wish to have run periodically */
     @Override
     public void periodic() {
-        RobotContainer.ActiveOpMode.telemetry.addData("Gyro", JavaUtil.formatNumber(getAngle(), 2));
+        RobotContainer.ActiveOpMode.telemetry.addData("Gyro", JavaUtil.formatNumber(getYawAngle(), 2));
     }
 
     /** get gyro angle - returns angle in deg between -180 and 180 */
-    public double getAngle() {
+    public double getYawAngle() {
 
-        // positive for tiny, -ve for competition
-        return (gyro.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES))+AngleOffset;
+        // positive for 'Tiny' robot
+        return (gyro.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES))+YawAngleOffset;
     }
 
     // resets gyro and offset value
-    public void resetGyro() {
-        AngleOffset = 0.0;
-        AngleOffset -= getAngle();
+    public void resetYawAngle() {
+        setYawAngle(0.0);
     }
 
     // sets gyro to provided angle (in deg)
-    public void setAngle(double angle) {
+    public void setYawAngle(double angle) {
 
-        AngleOffset -= getAngle() - angle;
+        YawAngleOffset -= getYawAngle() - angle;
     }
 
 }

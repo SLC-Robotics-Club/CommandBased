@@ -4,7 +4,7 @@ package org.firstinspires.ftc.teamcode.Commands;
 import com.arcrobotics.ftclib.command.CommandBase;
 import com.arcrobotics.ftclib.controller.PIDController;
 import org.firstinspires.ftc.teamcode.RobotContainer;
-import org.firstinspires.ftc.teamcode.Utils;
+import org.firstinspires.ftc.teamcode.utility.Utils;
 
 // command controls mecanum in manual mode
 public class ManualDrive extends CommandBase {
@@ -58,15 +58,15 @@ public class ManualDrive extends CommandBase {
                 // If the target is unset, set it to current heading
                 if(m_PIDTarget == null)
                 {
-                    m_PIDTarget = RobotContainer.gyro.getAngle();
+                    m_PIDTarget = RobotContainer.gyro.getYawAngle();
                     m_headingPID.reset(); // Clear existing integral term as may accumulate while not in use
                 }
 
                 // if we are not moving robot, then apply 0 rotation speed to straighten wheels
-                if (dX==0.0 && dY==0.0)
-                    omega = 0.0;
-                else         // Compute rotational command from PID controller
-                    omega = m_headingPID.calculate(-Utils.AngleDifference(m_PIDTarget, RobotContainer.gyro.getAngle()));
+                //if (dX==0.0 && dY==0.0)
+                //    omega = 0.0;
+                //else         // Compute rotational command from PID controller
+                    omega = m_headingPID.calculate(-Utils.AngleDifference(m_PIDTarget, RobotContainer.gyro.getYawAngle()));
             }
         }
         else
