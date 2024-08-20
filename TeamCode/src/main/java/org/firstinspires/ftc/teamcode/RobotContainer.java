@@ -10,11 +10,13 @@ import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.teamcode.CommandGroups.ExampleCommandGroup;
+import org.firstinspires.ftc.teamcode.Commands.LinearSlideMiddle;
 import org.firstinspires.ftc.teamcode.Commands.ManualDrive;
 import org.firstinspires.ftc.teamcode.Commands.ToggleClaw;
 import org.firstinspires.ftc.teamcode.Subsystems.Claw;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveTrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Gyro;
+import org.firstinspires.ftc.teamcode.Subsystems.LinearSlideSubsystem;
 
 
 public class RobotContainer {
@@ -32,7 +34,9 @@ public class RobotContainer {
     // create pointers to robot subsystems
     public static DriveTrain drivesystem;
     public static Gyro gyro;
-    public static Claw claw;
+//    public static Claw claw;
+//
+//    public static LinearSlideSubsystem linearSlide;
 
     // Robot initialization for teleop - Run this once at start of teleop
     public static void Init_TeleOp(CommandOpMode mode) {
@@ -50,7 +54,7 @@ public class RobotContainer {
         // Note: since reset is very simple command, we can just use 'InstandCommand'
         // instead of creating a full command, just to run one line of java code.
         driverOp.getGamepadButton(GamepadKeys.Button.BACK).whenPressed(new InstantCommand(()-> gyro.resetYawAngle(), gyro));
-        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(new ToggleClaw());
+//        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(new ToggleClaw());
 
         // example of binding more complex command to a button. This would be in a separate command file
         // driverOp.getGamepadButton(GamepadKeys.Button.BACK).whenPressed(new ExampleCommand());
@@ -91,7 +95,7 @@ public class RobotContainer {
         // create systems
         gyro = new Gyro();
         drivesystem = new DriveTrain();
-        claw = new Claw();
+//        claw = new Claw();
         // insert other subsystems here
 
     }
