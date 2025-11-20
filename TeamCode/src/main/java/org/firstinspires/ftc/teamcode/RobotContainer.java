@@ -27,9 +27,7 @@ public class RobotContainer {
     // create pointers to robot subsystems
     public static DriveTrain drivesystem;
     public static Gyro gyro;
-//    public static Claw claw;
-//
-//    public static LinearSlideSubsystem linearSlide;
+
 
     // Robot initialization for teleop - Run this once at start of teleop
     public static void Init_TeleOp(CommandOpMode mode) {
