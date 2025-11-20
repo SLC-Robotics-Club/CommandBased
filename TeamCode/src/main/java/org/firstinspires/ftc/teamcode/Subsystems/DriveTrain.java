@@ -18,7 +18,7 @@ public class DriveTrain extends SubsystemBase {
     //final double MAX_SPEED_TICKS_PER_SEC = MAXRPS * TICKS_PER_ROTATION;
 
     // motor speed ticks per revolution to m/s travel speed
-    final double TICKS_PER_ROTATION = 24.0;        // encoder pulses per motor revolution
+    final double TICKS_PER_ROTATION = 28.0;        // encoder pulses per motor revolution
     final double WHEEL_DIA = 0.1;                   // wheel diameter in m
     final double GEAR_RATIO = 12.0;                 // drive gear ratio
     final double TICKSPS_TO_MPS = WHEEL_DIA * Math.PI / TICKS_PER_ROTATION / GEAR_RATIO;

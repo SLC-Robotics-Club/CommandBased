@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.Commands.ManualDrive;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveTrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Gyro;
 import org.firstinspires.ftc.teamcode.Subsystems.LinearSlideSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystems.Wrist;
 
 
 public class RobotContainer {
