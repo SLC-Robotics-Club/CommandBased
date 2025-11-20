@@ -1,23 +1,15 @@
 package org.firstinspires.ftc.teamcode;
 
 
-import com.arcrobotics.ftclib.command.CommandBase;
 import com.arcrobotics.ftclib.command.CommandOpMode;
 import com.arcrobotics.ftclib.command.CommandScheduler;
 import com.arcrobotics.ftclib.command.InstantCommand;
-import com.arcrobotics.ftclib.command.SequentialCommandGroup;
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import org.firstinspires.ftc.teamcode.CommandGroups.ExampleCommandGroup;
-//import org.firstinspires.ftc.teamcode.Commands.LinearSlideMiddle;
 import org.firstinspires.ftc.teamcode.Commands.ManualDrive;
-//import org.firstinspires.ftc.teamcode.Commands.ToggleClaw;
-//import org.firstinspires.ftc.teamcode.Subsystems.Claw;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveTrain;
 import org.firstinspires.ftc.teamcode.Subsystems.Gyro;
-import org.firstinspires.ftc.teamcode.Subsystems.LinearSlideSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystems.Wrist;
 
 
 public class RobotContainer {
@@ -29,8 +21,8 @@ public class RobotContainer {
     private static ElapsedTime timer;
 
     // create robot GamePads
-    public static GamepadEx driverOp;
-    public static GamepadEx toolOp;
+    public static GamepadEx controller1;
+    public static GamepadEx controller2;
 
     // create pointers to robot subsystems
     public static DriveTrain drivesystem;
@@ -54,7 +46,7 @@ public class RobotContainer {
         // bind gyro reset to back button.
         // Note: since reset is very simple command, we can just use 'InstandCommand'
         // instead of creating a full command, just to run one line of java code.
-        driverOp.getGamepadButton(GamepadKeys.Button.BACK).whenPressed(new InstantCommand(()-> gyro.resetYawAngle(), gyro));
+        controller1.getGamepadButton(GamepadKeys.Button.BACK).whenPressed(new InstantCommand(()-> gyro.resetYawAngle(), gyro));
 //        driverOp.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER).toggleWhenPressed(new ToggleClaw());
 
         // example of binding more complex command to a button. This would be in a separate command file
@@ -90,8 +82,8 @@ public class RobotContainer {
         CommandScheduler.getInstance().cancelAll();
 
         // create gamepads
-        driverOp = new GamepadEx(ActiveOpMode.gamepad1);
-        toolOp = new GamepadEx(ActiveOpMode.gamepad2);
+        controller1 = new GamepadEx(ActiveOpMode.gamepad1);
+        controller2 = new GamepadEx(ActiveOpMode.gamepad2);
 
         // create systems
         gyro = new Gyro();
